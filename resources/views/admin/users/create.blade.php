@@ -49,7 +49,7 @@
     </div>
     <div class="form-group">
         <label for="photo"> Photo: </label>
-        <input type="file" name="photo" id="" placeholder="Enter photo" class="file form-control">
+        <input type="file" name="photo_id" id="" placeholder="Enter photo" class="file form-control">
     </div>
     <div class="form-group">
         <label for="password"> Password: </label>

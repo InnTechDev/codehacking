@@ -53,6 +53,10 @@ class User extends Authenticatable
         return $this->belongsTo(\App\Models\Role::class);
     }
 
+    public function photo() {
+        return $this->belongsTo(\App\Models\Photo::class);
+    }
+
     public function setPasswordAttribute($value) {
         $this->attributes['password'] = bcrypt($value);
     }

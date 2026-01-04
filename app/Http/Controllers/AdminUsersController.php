@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Container\Attributes\Storage;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Role;
+use App\Models\Photo;
 use App\Http\Requests\UserRequest;
+use App\Http\Requests\UserEditRequest;
 
 class AdminUsersController extends Controller
 {
@@ -16,7 +19,7 @@ class AdminUsersController extends Controller
     {
         //
         $users = User::all();
-        return view('admin.users.index', compact('users'));
+        return view('admin.users.index', ['users' => $users]);
         
     }
 
@@ -36,8 +39,16 @@ class AdminUsersController extends Controller
     public function store(UserRequest $request)
     {
         //
-        User::create($request->all());
-        return redirect()->route('users.index');
+        $input = $request->all();
+        if($file = $request->file('photo_id')){
+            $name = time() . $file->getClientOriginalName();
+            $file->move('images', $name);
+            //Storage::disk('public')->file($name)->store('images');
+            $photo = Photo::create(['file'=> $name]);
+            $input['photo_id'] = $photo->id;
+        }
+         User::create($input);
+         return redirect()->route('users.index');
     }
 
     /**
@@ -51,17 +62,48 @@ class AdminUsersController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(User $user)
     {
         //
+        $roles = Role::all();
+        return view('admin.users.edit', compact(['user', 'roles']));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UserEditRequest $request, User $user)
     {
         //
+        $inputs = request()->all();
+        if($file = request()->file('photo_id')){
+
+            $name = time() . $file->getClientOriginalName();
+            $file->move('images', $name);
+            if($user->photo){
+                $user->photo()->update(['file' => $name]);
+            } else {
+                $photo = Photo::create(['file' => $name]);
+                $user->photo_id = $photo->id;
+            }
+        
+        }
+
+        if(trim(request()->password) == ''){
+            request()->except('password');
+        } else {
+            $inputs['password'] = bcrypt(request()->password);
+        }
+
+            //$user->name = $inputs['name'];
+           
+                $user->update($inputs);
+                return 'Updated';
+            
+            
+
+
+
     }
 
     /**

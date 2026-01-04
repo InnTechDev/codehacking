@@ -9,6 +9,7 @@
     <thead>
             <tr>
                 <th>Id</th>
+                <th>Image</th>
                 <th>Lastname</th>
                 <th>Email</th>
                 <th>Role</th>
@@ -20,10 +21,11 @@
     <tbody>
         @foreach ($users as $user)
             <tr>
-                <td>{{ $user->id }}
-                </td><td>{{ $user->name}}</td>
+                <td>{{ $user->id }}</td>
+                <td><img width="50" src="{{ $user->photo?$user->photo->file:'no image' }}" alt="No image"></td>
+                <td><a href="{{ route('users.edit', $user->id) }}">{{ $user->name}}</a></td>
                 <td>{{ $user->email }}</td>
-                <td>{{ $user->role_id != null? $user->role->name:'none' }}</td>
+                <td>{{ $user->role? $user->role->name:'none' }}</td>
                 <td>{{ $user->is_active == 1 ?'active': 'Not active' }}</td>
                 <td>{{ $user->created_at->diffForHumans() }}</td>
                 <td>{{ $user->updated_at->diffForHumans() }}</td>
