@@ -80,37 +80,48 @@ class AdminUsersController extends Controller
 
             $name = time() . $file->getClientOriginalName();
             $file->move('images', $name);
+
             if($user->photo){
+
+                if(file_exists(public_path(). $user->photo->file)){
+                    unlink(public_path().$user->photo->file);
+                }
+
                 $user->photo()->update(['file' => $name]);
+                $inputs = request()->except('photo_id');
+
             } else {
                 $photo = Photo::create(['file' => $name]);
-                $user->photo_id = $photo->id;
+                $inputs['photo_id'] = $photo->id;
             }
         
         }
 
         if(trim(request()->password) == ''){
-            request()->except('password');
+           $inputs = request()->except('password');
         } else {
             $inputs['password'] = bcrypt(request()->password);
         }
-
-            //$user->name = $inputs['name'];
            
-                $user->update($inputs);
-                return 'Updated';
-            
-            
-
-
+            $user->update($inputs);
+            return back();
 
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(User $user)
     {
         //
+        if($user->photo){
+            if(file_exists(public_path() . $user->photo->file)){
+                unlink(public_path() . $user->photo->file);
+            }
+            $user->photo->delete();
+        }
+        
+        $user->delete();
+        return redirect()->route('users.index');
     }
 }

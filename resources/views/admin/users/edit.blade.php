@@ -65,7 +65,15 @@
            <span class="invalid-feedback alert-danger"><strong>{{ $message }}</strong></span> 
         @enderror
     </div>
-    <button type="submit" class="btn btn-primary d-flex align-items-center form-control">Update</button>
+    <div class="form-group d-flex align-items-center">
+        <button type="submit" class="btn btn-primary align-items-center">Update</button>
+        <a href="#" class="btn btn-danger delete-user">Delete user</a>
+    </div>
 </form>
+<form action="{{ route('users.destroy', $user->id) }}" method="post" id="delete-user">
+    @csrf
+    @method('DELETE')
+</form>
+
 </div>
 @endsection

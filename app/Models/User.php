@@ -60,4 +60,11 @@ class User extends Authenticatable
     public function setPasswordAttribute($value) {
         $this->attributes['password'] = bcrypt($value);
     }
+
+    public function isAdmin() {
+        if($this->role && $this->role->name == 'Administrator' && $this->is_active == 1){
+            return true;
+        }
+        return false;
+    }
 }

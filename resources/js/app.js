@@ -7,3 +7,10 @@ import './libs/bootstrap.min';
 import './libs/metisMenu';
 import './libs/scripts';
 
+ $(document).ready(function() {
+        $('.delete-user').click(function(e) {
+            e.preventDefault();
+            $('#delete-user').trigger('submit');
+        })
+})
+
