@@ -97,11 +97,7 @@ class AdminUsersController extends Controller
         
         }
 
-        if(trim(request()->password) == ''){
-           $inputs = request()->except('password');
-        } else {
-            $inputs['password'] = bcrypt(request()->password);
-        }
+        
            
             $user->update($inputs);
             return back();

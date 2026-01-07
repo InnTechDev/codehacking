@@ -26,6 +26,10 @@ class User extends Authenticatable
         'photo_id'
     ];
 
+    public function setPasswordAttribute($value) {
+        trim($value) != ''?$this->attributes['password'] = bcrypt( $value):'';
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -48,6 +52,7 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    
 
     public function role() {
         return $this->belongsTo(\App\Models\Role::class);
@@ -57,8 +62,8 @@ class User extends Authenticatable
         return $this->belongsTo(\App\Models\Photo::class);
     }
 
-    public function setPasswordAttribute($value) {
-        $this->attributes['password'] = bcrypt($value);
+    public function posts() {
+       return $this->hasMany(\App\Models\Post::class);
     }
 
     public function isAdmin() {
