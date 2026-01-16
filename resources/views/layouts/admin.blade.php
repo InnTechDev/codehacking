@@ -17,7 +17,7 @@
     <link href="{{asset('css/libs.css')}}" rel="stylesheet"> --}}
 
     @vite(['resources/css/app.css',  'resources/js/app.js'])
-
+    @yield('header')
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
     <!--[if lt IE 9]>
@@ -25,9 +25,7 @@
     <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
 
-
-
-
+@yield('styles')
 </head>
 
 <body id="admin-page">
@@ -139,13 +137,16 @@
                         <a href="#"><i class="fa fa-wrench fa-fw"></i> Posts<span class="fa arrow"></span></a>
                         <ul class="nav nav-second-level">
                             <li>
-                                <a href="{{ route('posts.index') }}">All Posts</a>
+                                <a href="{{ route('admin.posts.index') }}">All Posts</a>
                             </li>
 
                             <li>
-                                <a href="{{ route('posts.create') }}">Create Post</a>
+                                <a href="{{ route('admin.posts.create') }}">Create Post</a>
                             </li>
 
+                             <li>
+                                <a href="{{ route('comments.index') }}">All Comments</a>
+                            </li>
                         </ul>
                         <!-- /.nav-second-level -->
                     </li>
@@ -155,7 +156,7 @@
                         <a href="#"><i class="fa fa-wrench fa-fw"></i>Categories<span class="fa arrow"></span></a>
                         <ul class="nav nav-second-level">
                             <li>
-                                <a href="/categories">All Categories</a>
+                                <a href="{{ route('categories.index') }}">All Categories</a>
                             </li>
 
                             <li>
@@ -171,11 +172,11 @@
                         <a href="#"><i class="fa fa-wrench fa-fw"></i>Media<span class="fa arrow"></span></a>
                         <ul class="nav nav-second-level">
                             <li>
-                                <a href="/media">All Media</a>
+                                <a href="{{ route('medias.index') }}">All Media</a>
                             </li>
 
                             <li>
-                                <a href="">Upload Media</a>
+                                <a href="{{ route('medias.create') }}">Upload Media</a>
                             </li>
 
                         </ul>
@@ -350,7 +351,8 @@
 <!-- jQuery -->
 {{-- <script src="{{asset('js/libs.js')}}"></script> --}}
 
-
+@extends('layouts.alert-message')
+@yield('script')
 @yield('footer')
 
 </body>

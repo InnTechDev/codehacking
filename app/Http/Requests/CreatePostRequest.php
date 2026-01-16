@@ -23,7 +23,6 @@ class CreatePostRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
             'title'         => ['required', 'string'],
             'category_id'   => ['required', 'integer'],
             'photo_id'      => ['required', File::types(['jpg', 'png'])],

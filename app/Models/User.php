@@ -72,4 +72,9 @@ class User extends Authenticatable
         }
         return false;
     }
+
+    public function getGravatarAttribute() {
+        $hash = md5(trim(strtolower($this->attributes['email']))). '?=mm';
+        return "http://www.gravatar.com/avatar/$hash";
+    }
 }

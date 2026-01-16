@@ -8,7 +8,7 @@
     <div class="form-group">
         <label for="name"> Name: </label>
         <input type="text" name="name" id="" 
-        placeholder="Enter Name" class="form-control">
+        placeholder="Enter Name" class="form-control" value="{{ old('name') }}">
         @error('name')
            <span class="invalid-feedback alert-danger"><strong>{{ $message }}</strong></span> 
         @enderror
@@ -16,7 +16,9 @@
 
     <div class="form-group">
         <label for="email"> Email: </label>
-        <input type="text" name="email" id="" placeholder="Enter Email" class="form-control">
+        <input type="text" name="email" id="" 
+        placeholder="Enter Email" 
+        class="form-control" value="{{ old('email') }}">
         @error('email')
            <span class="invalid-feedback alert-danger"><strong>{{ $message }}</strong></span> 
         @enderror

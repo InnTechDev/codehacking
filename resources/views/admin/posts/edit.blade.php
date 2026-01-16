@@ -4,7 +4,7 @@
 
     <h1>Edit Post</h1>
     <div class="row">
-    <div class="col-sm-3"><img src="{{ $post->photo->file }}" alt=""></div>
+    <div class="col-sm-3"><img src="{{ $post->photo?$post->photo->file:'' }}" alt=""></div>
         <div class="col-sm-9">
             <form action="{{ route('posts.update', $post->id) }}" method="post" enctype="multipart/form-data">
             @csrf
@@ -22,15 +22,16 @@
             <div class="form-group">
                 <label for="category"> Category: </label>
                 <select type="text" name="category_id" class="form-control">
-                    @if ($categories)
-                        @foreach ($categories as $category)
-                            @if ($category->id == $post->category_id)
-                               <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            @if ($post->category)
+                                <option value="{{ $post->category->id }}">{{ $post->category->name }}</option>
                             @else
-                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            <option value="">Select Category</option>
+                            @endif 
+                            @if ($categories)
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endforeach
                             @endif
-                        @endforeach
-                    @endif
                     
                 </select>
                 @error('category_id')
@@ -54,6 +55,11 @@
                 @enderror
             </div>
             <button type="submit" class="btn btn-primary">Update changes</button>
+            <button type="button" class="btn btn-danger delete-post">Delete post</button>
+        </form>
+        <form id="delete-post" action="{{ route('posts.destroy', $post->id) }}" method="post">
+            @csrf
+            @method('DELETE')
         </form>
     </div>
 </div>
